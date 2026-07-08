@@ -3,44 +3,60 @@
     <head>
         <title>Counter</title>
         <meta charset = "UTF-8">
-        <meta name = "viewport" content = "width=device-width , initial-scale=1.0">
+        <meta name = "viewport" content="width=device-width initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>Counter</h1>
-        <p id = "input" style = "font-size:40px;">0</p>
-        <button onclick = "increaseValue()">+</button>
-        <button onclick = "decreaseValue()">-</button>
-        <button onclick = "resetValue()">Reset</button>
-        <button onclick = "saveValue()">Save</button>
-        <button onclick = "loadValue()">Load</button>
+        <div class = "main-cont">
+            <p id="count">0</p>
+            <div class="button">
+                <button id="btnplus">+</button>
+                <button id="btnminus">-</button>
+                <button id="btnreset">Reset</button>
+                <button id="btnsave">Save</button>
+                <button id="btnload">Load</button>
+            </div>
+        </div>
         <script>
+            document.getElementById("btnplus").addEventListener("click",increaseCount);
+            document.getElementById("btnminus").addEventListener("click",decreaseCount);
+            document.getElementById("btnreset").addEventListener("click",resetCount);
+            document.getElementById("btnsave").addEventListener("click",saveCount);
+            document.getElementById("btnload").addEventListener("click",loadCount);
+
             let count = 0;
-            function updateValue(){
-                document.getElementById("input").innerHTML = count;
+
+            function updateCount(){
+                document.getElementById("count").innerHTML = count;
             }
-            function increaseValue(){
+
+            function increaseCount(){
                 count++;
-                updateValue();
+                updateCount();
             }
-            function decreaseValue(){
-                count--;
-                updateValue();
-            }
-            function resetValue(){
-                count = 0;
-                updateValue();
-            }
-            function saveValue(){
-                localStorage.setItem("count", count);
-            }
-            function loadValue(){
-                let saved = localStorage.getItem("count");
-                if(saved === null){
-                    count = 0;
-                }else{
-                    count = Number(saved);
+
+            function decreaseCount(){
+                if(count>0){
+                    count--;
                 }
-                updateValue();
+                updateCount();
+            }
+            
+            function resetCount(){
+                count = 0;
+                updateCount();
+            }
+
+            function saveCount(){
+                localStorage.setItem("count",count)
+            }
+
+            function loadCount(){
+                let saved = localStorage.getItem("count");
+                if(saved != null){
+                    count = saved;
+                }
+                updateCount();
             }
         </script>
     </body>
